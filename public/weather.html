@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Complete weather and tourist information - temperature, humidity, wind speed, forecast, attractions, and best time to visit">
+  <title>Weather & Tourist Info - WeatherExplorer</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <span class="logo-icon">🌤️</span>
+        <span>WeatherExplorer</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="/">🏠 Home</a>
+        <a href="/weather">🌡️ Explore Places</a>
+        <a href="/history">📜 History</a>
+        <a href="/itinerary">📅 Itinerary Planner</a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Fetching weather & tourist data...</div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Destination Hero Image -->
+  <div class="destination-hero hidden" id="destinationHero">
+    <img id="heroImage" alt="Destination" />
+    <div class="hero-overlay">
+      <h1 id="heroCity">--</h1>
+      <p id="heroCountry">--</p>
+    </div>
+    <div class="hero-credit" id="heroCredit"></div>
+  </div>
+
+  <!-- Page Header (without hero image) -->
+  <div class="page-header fade-in" id="pageHeader">
+    <h1>🌤️ Weather & Tourist Info</h1>
+    <p>Complete weather and tourist details for <span class="city-name" id="cityDisplay">your city</span></p>
+  </div>
+
+  <!-- Search Bar (compact) -->
+  <div class="weather-section fade-in">
+    <div class="search-container" style="margin-bottom: 2rem;">
+      <div class="search-box" id="searchBox">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search another city..." autocomplete="off" maxlength="100">
+        <button class="search-btn" id="searchBtn">Search</button>
+      </div>
+      <p class="search-error" id="searchError"></p>
+    </div>
+
+    <!-- Demo Banner -->
+    <div class="demo-banner hidden" id="demoBanner">
+      ⚠️ <span>Running in demo mode. Set your Weather API key in <code>.env</code> for live weather data.</span>
+    </div>
+
+    <!-- Main Weather Card -->
+    <div id="weatherContent" class="hidden">
+      <div class="weather-main" id="weatherMain">
+        <div class="weather-info">
+          <div class="weather-location" id="weatherLocation">--</div>
+          <div class="weather-date" id="weatherDate">--</div>
+          <div class="weather-temp" id="weatherTemp">--°C</div>
+          <div class="weather-desc" id="weatherDesc">--</div>
+        </div>
+        <div class="weather-icon-large" id="weatherIconLarge">🌤️</div>
+      </div>
+
+      <!-- Weather Details Grid -->
+      <div class="weather-details-grid stagger-in" id="weatherDetailsGrid">
+        <div class="detail-card">
+          <div class="detail-icon blue">🌡️</div>
+          <div>
+            <div class="detail-label">Feels Like</div>
+            <div class="detail-value" id="feelsLike">--°C</div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon cyan">💧</div>
+          <div>
+            <div class="detail-label">Humidity</div>
+            <div class="detail-value" id="humidity">--%</div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon green">🍃</div>
+          <div>
+            <div class="detail-label">Wind Speed</div>
+            <div class="detail-value" id="windSpeed">-- m/s</div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon orange">🔥</div>
+          <div>
+            <div class="detail-label">Temp Range</div>
+            <div class="detail-value" id="tempRange">--°C</div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon purple">🎛️</div>
+          <div>
+            <div class="detail-label">Pressure</div>
+            <div class="detail-value" id="pressure">-- hPa</div>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon pink">👁️</div>
+          <div>
+            <div class="detail-label">Visibility</div>
+            <div class="detail-value" id="visibility">-- km</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Day Forecast -->
+      <div class="forecast-section">
+        <h2>📅 5-Day Forecast</h2>
+        <div class="forecast-grid stagger-in" id="forecastGrid">
+          <!-- Dynamically filled -->
+        </div>
+      </div>
+
+      <!-- Tourist Section (inline) -->
+      <div id="touristSection" class="hidden" style="margin-top: 3rem;">
+        <div class="tourist-header" id="touristHeader">
+          <h2 id="touristTitle">🏛️ Top Attractions</h2>
+          <p id="touristDesc">--</p>
+          <!-- AI Summary -->
+          <div class="ai-summary" id="aiSummary" style="display:none;">
+            <span class="ai-badge">✨ AI Summary</span>
+            <p id="aiSummaryText"></p>
+          </div>
+          <div class="best-time" id="bestTime">
+            🗓️ <span>Best time to visit: --</span>
+          </div>
+        </div>
+
+        <div class="tourist-places-grid stagger-in" id="touristPlacesGrid">
+          <!-- Dynamically filled -->
+        </div>
+
+        <!-- Interactive Leaflet Map -->
+        <div class="map-section">
+          <h2 style="margin-bottom: 1rem; font-size: 1.3rem;">🗺️ Interactive Map</h2>
+          <div id="leafletMap" class="leaflet-map-container"></div>
+        </div>
+
+        <!-- Distance Tracker -->
+        <div class="distance-tracker" id="distanceTracker">
+          <h2>📏 Distance Calculator</h2>
+          <p class="distance-subtitle">Calculate the travel distance from any city to this destination</p>
+          <div class="distance-form">
+            <div class="distance-input-group">
+              <label for="fromCity">From</label>
+              <input type="text" id="fromCity" placeholder="Enter origin city (e.g. Delhi, London)" maxlength="100">
+            </div>
+            <div class="distance-input-group">
+              <label for="toCity">To</label>
+              <input type="text" id="toCity" placeholder="Destination" readonly>
+            </div>
+            <button class="distance-btn" id="calcDistanceBtn">Calculate Distance</button>
+          </div>
+          <div class="distance-results hidden" id="distanceResults">
+            <div class="distance-card">
+              <div class="distance-icon">📍</div>
+              <div>
+                <div class="distance-label">Straight Line</div>
+                <div class="distance-value" id="straightDistance">-- km</div>
+              </div>
+            </div>
+            <div class="distance-card">
+              <div class="distance-icon">🚗</div>
+              <div>
+                <div class="distance-label">Driving Distance</div>
+                <div class="distance-value" id="drivingDistance">-- km</div>
+              </div>
+            </div>
+            <div class="distance-card">
+              <div class="distance-icon">⏱️</div>
+              <div>
+                <div class="distance-label">Estimated Time</div>
+                <div class="distance-value" id="drivingTime">--</div>
+              </div>
+            </div>
+          </div>
+          <div class="distance-note hidden" id="distanceNote"></div>
+        </div>
+
+        <!-- City Reviews Section -->
+        <div class="city-reviews-section" id="cityReviewsSection">
+          <div class="city-reviews-header">
+            <div class="city-reviews-header-text">
+              <h2>💬 Community Reviews</h2>
+              <p class="city-reviews-subtitle" id="cityReviewsSubtitle">See what travelers say about this city</p>
+            </div>
+          </div>
+
+          <!-- Review Stats Summary -->
+          <div class="city-review-stats" id="cityReviewStats">
+            <div class="stats-left">
+              <div class="big-rating" id="cityAvgRating">0.0</div>
+              <div class="big-stars" id="cityAvgStars">☆☆☆☆☆</div>
+              <div class="total-count" id="cityTotalReviews">0 reviews</div>
+            </div>
+            <div class="stats-right" id="cityRatingBars">
+              <!-- Rating distribution bars injected here -->
+            </div>
+          </div>
+
+          <!-- Review List -->
+          <div class="city-review-list" id="cityReviewList">
+            <p class="review-placeholder">Search for a city to see reviews</p>
+          </div>
+
+          <!-- Submit Review Form -->
+          <div class="city-review-form-wrapper" id="cityReviewFormWrapper">
+            <h3>✍️ Share Your Experience</h3>
+            <p class="review-login-msg hidden" id="cityReviewLoginMsg">
+              Please <a href="/auth">log in</a> to leave a review.
+            </p>
+            <form id="cityReviewForm" class="city-review-form">
+              <div class="form-row">
+                <label>Your Rating</label>
+                <div class="city-star-input" id="cityStarInput">
+                  <span data-value="0" class="zero-star" title="0 stars">0</span>
+                  <span data-value="1" title="1 star">★</span>
+                  <span data-value="2" title="2 stars">★</span>
+                  <span data-value="3" title="3 stars">★</span>
+                  <span data-value="4" title="4 stars">★</span>
+                  <span data-value="5" title="5 stars">★</span>
+                </div>
+                <input type="hidden" id="cityRatingVal" value="-1">
+              </div>
+              <div class="form-row">
+                <label for="cityReviewComment">Your Review</label>
+                <textarea id="cityReviewComment" rows="4" placeholder="Share your experience visiting this city — what you loved, tips for other travelers..." maxlength="1000"></textarea>
+                <div class="char-count"><span id="cityCharCount">0</span>/1000</div>
+              </div>
+              <button type="submit" class="submit-review-btn" id="citySubmitReviewBtn">
+                Publish Review
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- No City Message -->
+    <div id="noCityMessage" class="history-empty">
+      <div class="empty-icon">🔍</div>
+      <p>Search for a city to see weather & tourist details</p>
+      <a href="/" class="search-btn" style="display:inline-block; padding:12px 28px; text-decoration:none;">Go to Home</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Built with ❤️ by WeatherExplorer | © 2026 All Rights Reserved</p>
+  </footer>
+
+  <!-- Community Feedback / Review Modal -->
+  <div id="reviewModal" class="modal-overlay hidden">
+    <div class="modal-content fade-in">
+      <div class="modal-header">
+        <h2 id="reviewModalTitle">Reviews</h2>
+        <button class="close-btn" onclick="closeReviewModal()">✕</button>
+      </div>
+
+      <!-- Display Average Rating -->
+      <div class="review-stats">
+        <div class="average-rating" id="modalAvgRating">0.0</div>
+        <div class="stars" id="modalAvgStars">☆☆☆☆☆</div>
+        <div class="total-reviews" id="modalTotalReviews">0 reviews</div>
+      </div>
+
+      <!-- Review List -->
+      <div class="review-list" id="reviewListContainer">
+        <!-- Dynamic injected reviews -->
+      </div>
+
+      <!-- Add New Review Form -->
+      <div class="add-review-section">
+        <h3>Leave a Review</h3>
+        <p id="reviewLoginWarning" class="hidden" style="color: var(--danger); font-size: 0.85rem; margin-bottom: 10px;">Please <a href="/auth" style="text-decoration: underline;">log in</a> to leave a review.</p>
+        <form id="reviewForm">
+          <div class="star-rating-input" id="starRatingInput">
+            <span data-value="1">★</span><span data-value="2">★</span><span data-value="3">★</span><span data-value="4">★</span><span data-value="5">★</span>
+          </div>
+          <input type="hidden" id="reviewRatingVal" value="0">
+          <textarea id="reviewCommentBody" rows="3" placeholder="Share details of your own experience at this place..." required></textarea>
+          <button type="submit" class="search-btn" id="submitReviewBtn" style="width: 100%; border-radius: 8px;">Post Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/weather.js"></script>
+</body>
+</html>

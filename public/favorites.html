@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Favorites - WeatherExplorer</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .no-results {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      margin: 2rem auto;
+      max-width: 600px;
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <span class="logo-icon">🌤️</span>
+        <span>WeatherExplorer</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="/">🏠 Home</a>
+        <a href="/weather">🌡️ Explore Places</a>
+        <a href="/history">📜 History</a>
+        <a href="/itinerary">📅 Itinerary Planner</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <h1>Your ❤️ Favorites</h1>
+    <p>A collection of all the places you want to visit across the world.</p>
+  </header>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>Loading your favorites...</p>
+  </div>
+
+  <!-- Main Content -->
+  <main class="tourist-section" id="favoritesContent">
+    <div class="tourist-places-grid" id="favoritesGrid"></div>
+
+    <div class="no-results hidden" id="noFavoritesMsg">
+      <h2>No Favorites Yet</h2>
+      <p style="margin-top: 1rem; color: var(--text-secondary);">Go to the Weather or Tourist page and click the 🤍 icon on any attraction to save it here!</p>
+      <a href="/weather" class="search-btn" style="display:inline-block; margin-top: 1.5rem; background: var(--primary); padding: 10px 20px; border-radius: 20px; color: white;">Explore Places</a>
+    </div>
+
+    <hr style="border: 0; height: 1px; background: #e2e8f0; margin: 4rem 0 2rem;">
+
+    <!-- User Reviews Section -->
+    <header class="page-header" style="padding: 0 0 2rem; text-align: left;">
+      <h2>💬 My Reviews</h2>
+      <p>Places you've rated and reviewed across the globe.</p>
+    </header>
+
+    <div class="review-list" id="myReviewsList" style="background: transparent; padding: 0;">
+      <!-- Populated by JS -->
+    </div>
+    
+    <div class="no-results hidden" id="noReviewsMsg" style="margin-top: 0; margin-bottom: 4rem;">
+      <h3>No Reviews Submitted</h3>
+      <p style="margin-top: 0.5rem; color: var(--text-secondary);">You haven't left feedback for any places yet.</p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; margin-top: auto;">
+    <p>Built with ❤️ by WeatherExplorer | © 2026 All Rights Reserved</p>
+  </footer>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/favorites.js"></script>
+</body>
+</html>

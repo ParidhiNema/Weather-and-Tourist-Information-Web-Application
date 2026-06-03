@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Weather and Tourist Information - Search any city for real-time weather data and top tourist attractions">
+  <title>WeatherExplorer - Discover Weather & Tourist Info</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <span class="logo-icon">🌤️</span>
+        <span>WeatherExplorer</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="/">🏠 Home</a>
+        <a href="/weather">🌡️ Explore Places</a>
+        <a href="/history">📜 History</a>
+        <a href="/itinerary">📅 Itinerary Planner</a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="loading-text">Fetching weather data...</div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h2 id="welcomeMessage" style="display: none; color: var(--primary); font-weight: 700; margin-bottom: 0.8rem; font-size: 1.5rem; animation: slideDown 0.5s ease;"></h2>
+    <h1>Discover the World's Weather & Attractions</h1>
+    <p>Enter any city to get real-time weather updates, tourist attractions, and the best time to plan your next adventure.</p>
+
+    <!-- Search Box -->
+    <div class="search-container">
+      <div class="search-box" id="searchBox">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Enter city name (e.g. London, Tokyo, Paris)"
+          autocomplete="off"
+          maxlength="100"
+        >
+        <button class="search-btn" id="searchBtn">Explore</button>
+      </div>
+      <p class="search-error" id="searchError"></p>
+    </div>
+
+    <!-- Quick City Chips -->
+    <div class="quick-cities">
+      <span class="city-chip" data-city="London">🇬🇧 London</span>
+      <span class="city-chip" data-city="Paris">🇫🇷 Paris</span>
+      <span class="city-chip" data-city="Tokyo">🇯🇵 Tokyo</span>
+      <span class="city-chip" data-city="New York">🇺🇸 New York</span>
+      <span class="city-chip" data-city="Dubai">🇦🇪 Dubai</span>
+      <span class="city-chip" data-city="Mumbai">🇮🇳 Mumbai</span>
+      <span class="city-chip" data-city="Sydney">🇦🇺 Sydney</span>
+      <span class="city-chip" data-city="Rome">🇮🇹 Rome</span>
+    </div>
+  </header>
+
+  <!-- Features Section -->
+  <section class="features-section fade-in">
+    <h2>Why WeatherExplorer?</h2>
+    <p class="subtitle">Everything you need to plan your perfect trip</p>
+
+    <div class="features-grid stagger-in">
+      <div class="feature-card">
+        <div class="card-icon blue">🌡️</div>
+        <h3>Real-Time Weather</h3>
+        <p>Get accurate, up-to-date weather data including temperature, humidity, wind speed, and conditions for any city worldwide.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon orange">🏛️</div>
+        <h3>Tourist Attractions</h3>
+        <p>Discover famous tourist places, detailed descriptions, ratings, and the best time to visit your dream destinations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon green">📊</div>
+        <h3>5-Day Forecast</h3>
+        <p>Plan ahead with a detailed 5-day weather forecast showing temperature highs, lows, and expected conditions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Built with ❤️ by WeatherExplorer | © 2026 All Rights Reserved</p>
+  </footer>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

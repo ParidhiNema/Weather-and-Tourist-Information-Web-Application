@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Sign Up - WeatherExplorer</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .auth-container {
+      max-width: 400px;
+      margin: 4rem auto;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .auth-tabs {
+      display: flex;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 0.75rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: #64748b;
+      transition: all 0.3s ease;
+    }
+    .auth-tab.active {
+      color: #4f46e5;
+      border-bottom: 2px solid #4f46e5;
+      margin-bottom: -2px;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+      transition: border 0.3s ease;
+    }
+    .form-group input:focus {
+      border-color: #4f46e5;
+    }
+    .auth-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 1rem;
+    }
+    .auth-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .auth-error {
+      color: #ef4444;
+      font-size: 0.875rem;
+      text-align: center;
+      margin-top: 1rem;
+      display: none;
+    }
+    .auth-error.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <span class="logo-icon">🌤️</span>
+        <span>WeatherExplorer</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="/">🏠 Home</a>
+        <a href="/weather">🌡️ Explore Places</a>
+        <a href="/history">📜 History</a>
+        <a href="/itinerary">📅 Itinerary Planner</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="auth-container fade-in" id="authContainer">
+    <div id="loggedInSection" style="display: none; text-align: center;">
+      <h2 style="margin-bottom: 1rem; color: var(--primary);">You are logged in!</h2>
+      <p id="loggedInUserText" style="margin-bottom: 1.5rem; color: var(--text-secondary);"></p>
+      <button class="auth-btn" style="background: var(--danger);" onclick="logout()">Log Out</button>
+    </div>
+
+    <div id="authFormsSection">
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tabLogin" onclick="switchTab('login')">Login</div>
+        <div class="auth-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</div>
+      </div>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required>
+      </div>
+      <button type="submit" class="auth-btn">Log In</button>
+      <div class="auth-error" id="loginError"></div>
+    </form>
+
+    <!-- Sign Up Form -->
+    <form id="signupForm" style="display: none;">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="signupUsername" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signupPassword" required>
+      </div>
+      <button type="submit" class="auth-btn">Create Account</button>
+      <div class="auth-error" id="signupError"></div>
+    </form>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const loginError = document.getElementById('loginError');
+    const signupError = document.getElementById('signupError');
+
+    const loggedInSection = document.getElementById('loggedInSection');
+    const authFormsSection = document.getElementById('authFormsSection');
+    const loggedInUserText = document.getElementById('loggedInUserText');
+
+    if (window.isLoggedIn()) {
+      loggedInSection.style.display = 'block';
+      authFormsSection.style.display = 'none';
+      loggedInUserText.textContent = `Logged in as: ${localStorage.getItem('username')}`;
+    }
+
+    function switchTab(tab) {
+      if (tab === 'login') {
+        document.getElementById('tabLogin').classList.add('active');
+        document.getElementById('tabSignup').classList.remove('active');
+        loginForm.style.display = 'block';
+        signupForm.style.display = 'none';
+        loginError.classList.remove('visible');
+      } else {
+        document.getElementById('tabSignup').classList.add('active');
+        document.getElementById('tabLogin').classList.remove('active');
+        signupForm.style.display = 'block';
+        loginForm.style.display = 'none';
+        signupError.classList.remove('visible');
+      }
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.classList.remove('visible');
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: loginForm.loginEmail.value,
+            password: loginForm.loginPassword.value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Login failed');
+        
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('username', data.username);
+        window.location.href = document.referrer || '/'; // Go back
+      } catch (err) {
+        loginError.textContent = err.message;
+        loginError.classList.add('visible');
+      }
+    });
+
+    signupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      signupError.classList.remove('visible');
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: signupForm.signupUsername.value,
+            email: signupForm.signupEmail.value,
+            password: signupForm.signupPassword.value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Signup failed');
+        
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('username', data.username);
+        window.location.href = '/';
+      } catch (err) {
+        signupError.textContent = err.message;
+        signupError.classList.add('visible');
+      }
+    });
+  </script>
+</body>
+</html>
